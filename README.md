@@ -119,6 +119,11 @@ Then open a new session or type `/reload-plugins`.
 | **halftone tide** | ![](assets/scenes/halftone-tide-working.jpg) | ![](assets/scenes/halftone-tide-error.jpg) |
 | **digital cream** | ![](assets/scenes/digital-cream-working.jpg) | ![](assets/scenes/digital-cream-error.jpg) |
 | **heartline** | ![](assets/scenes/heartline-working.jpg) | ![](assets/scenes/heartline-error.jpg) |
+| **cream heartline** | ![](assets/scenes/cream-heartline-working.jpg) | ![](assets/scenes/cream-heartline-error.jpg) |
+| **dna helix** | ![](assets/scenes/dna-helix-working.jpg) | ![](assets/scenes/dna-helix-error.jpg) |
+| **gray chip** | ![](assets/scenes/gray-chip-working.jpg) | ![](assets/scenes/gray-chip-error.jpg) |
+
+Cream heartline, dna helix and gray chip were contributed by [AntKall](https://github.com/AntKall).
 
 ### Still, following the app's light or dark setting
 

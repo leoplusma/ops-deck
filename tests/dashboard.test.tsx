@@ -74,6 +74,7 @@ test('the dashboard shows the logo, and its help button opens and closes the hel
   expect(await help.find({ type: 'Text', text: /^SUBAGENTS \(HELPER AGENTS\)$/ })).toBeDefined()
   expect(await help.find({ type: 'Text', text: /^Claude Opus 5\.5$/ })).toBeDefined()
   expect(await help.find({ type: 'Text', text: /^Grok 4\.6$/ })).toBeDefined()
+  expect(await help.find({ type: 'Text', text: /^AntKall \(cream heartline, dna helix, gray chip\)$/ })).toBeDefined()
   expect(await help.find({ type: 'Text', text: /^https:\/\/github\.com\/leoplusma\/ops-deck$/ })).toBeDefined()
   await help.press({ key: 'repo-open' })
   expect(opened).toEqual(['https://github.com/leoplusma/ops-deck'])

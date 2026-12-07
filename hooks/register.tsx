@@ -3132,7 +3132,7 @@ const revealFile = async ($: Engine, path: string, how: 'select' | 'open' = 'sel
 }
 
 // The version shown in the dashboard; build.ps1 checks it matches .claude-plugin/plugin.json.
-const VERSION = '1.4.0'
+const VERSION = '1.4.1'
 // Where the project lives on GitHub (shown in the help's credits).
 const REPO_URL = 'https://github.com/leoplusma/ops-deck'
 
@@ -3269,6 +3269,8 @@ const EN = {
   hBy: 'Concept & direction',
   hCode: 'Code',
   hLogo: 'Logo',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: 'Scenes',
   hRepo: 'Source',
   wholeView: 'Whole view',
   agentsTitle: (n: number) => `SUBAGENTS · ${n}`,
@@ -3363,6 +3365,8 @@ const EL: Texts = {
   hBy: 'Ιδέα & καθοδήγηση',
   hCode: 'Κώδικας',
   hLogo: 'Λογότυπο',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: 'Σκηνές',
   hRepo: 'Κώδικας στο GitHub',
   wholeView: 'Όλη η εικόνα',
   agentsTitle: (n: number) => `ΒΟΗΘΟΙ ΠΡΑΚΤΟΡΕΣ · ${n}`,
@@ -3453,6 +3457,8 @@ const DE: Texts = {
   hBy: 'Idee & Leitung',
   hCode: 'Code',
   hLogo: 'Logo',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: 'Szenen',
   hRepo: 'Quellcode',
   wholeView: 'Gesamtansicht',
   agentsTitle: (n: number) => `SUBAGENTEN · ${n}`,
@@ -3543,6 +3549,8 @@ const FR: Texts = {
   hBy: 'Concept & direction',
   hCode: 'Code',
   hLogo: 'Logo',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: 'Scènes',
   hRepo: 'Source',
   wholeView: 'Vue entière',
   agentsTitle: (n: number) => `SOUS-AGENTS · ${n}`,
@@ -3633,6 +3641,8 @@ const ES: Texts = {
   hBy: 'Concepto y dirección',
   hCode: 'Código',
   hLogo: 'Logo',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: 'Escenas',
   hRepo: 'Código fuente',
   wholeView: 'Vista completa',
   agentsTitle: (n: number) => `SUBAGENTES · ${n}`,
@@ -3723,6 +3733,8 @@ const IT: Texts = {
   hBy: 'Ideazione e direzione',
   hCode: 'Codice',
   hLogo: 'Logo',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: 'Scene',
   hRepo: 'Sorgente',
   wholeView: 'Vista intera',
   agentsTitle: (n: number) => `SOTTOAGENTI · ${n}`,
@@ -3814,6 +3826,8 @@ const PT: Texts = {
   hBy: 'Conceito e direção',
   hCode: 'Código',
   hLogo: 'Logo',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: 'Cenas',
   hRepo: 'Código-fonte',
   wholeView: 'Visão completa',
   agentsTitle: (n: number) => `SUBAGENTES · ${n}`,
@@ -3905,6 +3919,8 @@ const ZH: Texts = {
   hBy: '构思与指导',
   hCode: '代码',
   hLogo: '标志',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: '场景',
   hRepo: '源代码',
   wholeView: '全部视图',
   agentsTitle: (n: number) => `子代理 · ${n}`,
@@ -3995,6 +4011,8 @@ const JA: Texts = {
   hBy: 'コンセプトとディレクション',
   hCode: 'コード',
   hLogo: 'ロゴ',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: 'シーン',
   hRepo: 'ソース',
   wholeView: '全体表示',
   agentsTitle: (n: number) => `サブエージェント · ${n}`,
@@ -4086,6 +4104,8 @@ const AR: Texts = {
   hBy: 'الفكرة والإشراف',
   hCode: 'البرمجة',
   hLogo: 'الشعار',
+  // The scenes a contributor made, in the help's credits.
+  hScenes: 'المشاهد',
   hRepo: 'المصدر',
   wholeView: 'العرض الكامل',
   agentsTitle: (n: number) => `الوكلاء المساعدون · ${n}`,
@@ -5257,6 +5277,7 @@ export const register: Register = on => {
           {helpLine('by', t.hBy, LOGO_GREY, 'Minas N. Miliaras')}
           {helpLine('code', t.hCode, LOGO_GREY, 'Claude Opus 5.5')}
           {helpLine('logo', t.hLogo, LOGO_GREY, 'Grok 4.6')}
+          {helpLine('scenes', t.hScenes, LOGO_GREY, 'AntKall (cream heartline, dna helix, gray chip)')}
           {/* The address, and a button that opens it in the browser: a globe, which the
               emoji font draws blue (a button's own text is always white). */}
           <Box key="help:repo" flexDirection="row" gap={1} alignItems="center">

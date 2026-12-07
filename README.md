@@ -153,6 +153,7 @@ With a light scene (digital cream), the dashboard turns light too:
 - **Concept & direction:** Minas N. Miliaras
 - **Code:** Claude Opus 5.5
 - **Logo:** Grok 4.6
+- **Scenes cream heartline, dna helix and gray chip:** [AntKall](https://github.com/AntKall)
 - `hooks/make-colors.js` is the theme helper from Anthropic's Claude Code mod tools, included as provided.
 
 ## Licence

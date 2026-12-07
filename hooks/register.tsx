@@ -1234,7 +1234,7 @@ const creamHeartScene = (mode: Mode, act: Activity) => {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
 <style>
-.seam{fill:none;stroke:${hair};stroke-opacity:.5;stroke-width:1}
+.seam{fill:none;stroke:${hair};stroke-opacity:.22;stroke-width:1}
 .gold{fill:none;stroke:${gold};stroke-opacity:.6;stroke-width:1.8;stroke-linejoin:miter}
 .sweep{fill:none;stroke:${line};stroke-opacity:.85;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:180 1200;stroke-dashoffset:180;${busy ? `animation:sweep ${red ? 1.6 : 3.2}s linear infinite` : 'opacity:0'}}
 @keyframes sweep{to{stroke-dashoffset:-1020}}
@@ -1244,8 +1244,8 @@ ${PHASE_CSS}
 </style>
 <defs>
 <linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ground}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
-<linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-<linearGradient id="chs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${deep}" stop-opacity="0"/><stop offset="1" stop-color="${deep}" stop-opacity=".9"/></linearGradient>
+<linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".3" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<linearGradient id="chs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${deep}" stop-opacity="0"/><stop offset="1" stop-color="${deep}" stop-opacity=".45"/></linearGradient>
 ${paperFlash('chr')}
 </defs>
 <rect width="1600" height="1000" fill="url(#chg)"/>
@@ -1267,13 +1267,13 @@ ${flash}
 // Cream heartline rests on its bare paper, without the trace.
 const REST_CREAM_HEART = creamHeartScene('rest', 'think')
 
-// Scene "dna helix": digital cream's paper with two double helixes standing upright, one at
-// each side of the chat and clear of its words, slowly turning. One strand is in the
-// thinking colour, whatever Claude is doing, and the other is black always, with fine
-// lilac rungs between them; the beads
-// grow and fade as they come to the front or go to the back. A helix is not the same width
-// all the way: it swells and narrows along its length, and tapers to a point at both ends.
-// Idle: the helixes fade out and the paper rests bare. Alert: they turn red and spin faster.
+// Scene "dna helix": digital cream's paper with a double helix standing upright at the left
+// of the chat and clear of its words, slowly turning. One strand is in the activity colour,
+// the other black always, with fine warm-gray rungs between them; the beads grow and fade
+// as they come to the front or go to the back. A helix is not the same width all the way:
+// it swells and narrows along its length, and tapers to a point at both ends.
+// Idle: the helix stops where it is and fades out, and the paper rests bare (nothing keeps
+// moving once it is gone). Alert: it turns red and spins faster.
 //
 // Nothing slides: every bead stays in its own row and moves by itself. A row is two beads
 // and the rung between them, drawn around its own middle. Each bead rides from side to
@@ -1309,20 +1309,21 @@ const dhHelix = (x: number, lead: number) =>
   }).join('')
 const DH_COLUMNS = dhHelix(DH_LEFT, 0)
 
-const dnaHelixScene = (mode: Mode) => {
+const dnaHelixScene = (mode: Mode, act: Activity) => {
   const red = mode === 'alert'
-  // One strand is in the thinking colour, whatever Claude is doing, and red on an alert.
-  // The other is black always, alert or not.
-  const one = red ? '#c0392b' : ACTIVITY_INK.think
+  // One strand is in the activity colour, and red on an alert. The other is black always.
+  const one = red ? '#c0392b' : ACTIVITY_INK[act]
   const two = '#1a1a1a'
-  const hair = red ? '#d98a78' : '#a78bfa'
+  const hair = red ? '#d98a78' : '#b9ad99'
   const ground = red ? '#fbeee8' : '#fbf6ea'
   const deep = red ? '#f3d9cf' : '#f1e5c9'
   // One full turn, in seconds; each animation runs half a turn and back.
   const turn = red ? 2 : 4
-  // The beads keep turning while the helix fades out: stopped, they would all drop to the
-  // middle line.
-  const move = (name: string) => `animation:${name} ${turn / 2}s ease-in-out infinite alternate`
+  // Fading out, the helix pauses where it is (left out, the beads would all drop to the
+  // middle line): the idle frame stays up after the fade, and a motion that kept running
+  // there would cost a PC without a graphics card for nothing.
+  const pause = mode === 'idle' ? ';animation-play-state:paused' : ''
+  const move = (name: string) => `animation:${name} ${turn / 2}s ease-in-out infinite alternate${pause}`
   const flash = red ? '<rect class="flash" width="1600" height="1000" fill="url(#dhr)"/>' : ''
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
@@ -1361,7 +1362,7 @@ ${flash}
 </svg>`
 }
 // Dna helix rests on its bare paper, without the helix.
-const REST_DNA_HELIX = dnaHelixScene('rest')
+const REST_DNA_HELIX = dnaHelixScene('rest', 'think')
 
 // Scene "gray chip": a soft light gray ground, flat and still, bare under the chat and
 // everything to its right, with a processor chip and faint traces at the left of the chat (a little further out than dna helix
@@ -1479,6 +1480,9 @@ const grayChipScene = (mode: Mode, act: Activity) => {
   const ink = red ? '#c0392b' : ACTIVITY_INK[act]
   // How long the current takes along a feed, in seconds.
   const run = red ? 1.2 : 2.4
+  // Fading out, the current pauses where it is: the idle frame stays up after the fade, and
+  // a motion that kept running there would cost a PC without a graphics card for nothing.
+  const pause = mode === 'idle' ? ';animation-play-state:paused' : ''
   const flash = red ? '<rect class="flash" width="1600" height="1000" fill="url(#gcr)"/>' : ''
   // The feeds do not pulse together: each is a third of the way behind the one before.
   const current = GC_FEEDS.map(
@@ -1495,8 +1499,8 @@ const grayChipScene = (mode: Mode, act: Activity) => {
 .body{fill:#5b636e;stroke:#454c56;stroke-width:1.2}
 .die{fill:#6e7884}
 .live{fill:none;stroke:${ink};stroke-opacity:.3;stroke-width:1.6;stroke-linejoin:round}
-.cur{fill:none;stroke:${ink};stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 110;stroke-dashoffset:10;animation:cur ${run}s linear infinite}
-.core{fill:${ink};animation:core ${run / 2}s ease-in-out infinite alternate}
+.cur{fill:none;stroke:${ink};stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 110;stroke-dashoffset:10;animation:cur ${run}s linear infinite${pause}}
+.core{fill:${ink};animation:core ${run / 2}s ease-in-out infinite alternate${pause}}
 @keyframes cur{to{stroke-dashoffset:-110}}
 @keyframes core{from{fill-opacity:.3}to{fill-opacity:.95}}
 ${ALERT_EDGE_CSS}
@@ -3128,7 +3132,7 @@ const revealFile = async ($: Engine, path: string, how: 'select' | 'open' = 'sel
 }
 
 // The version shown in the dashboard; build.ps1 checks it matches .claude-plugin/plugin.json.
-const VERSION = '1.3.1'
+const VERSION = '1.4.0'
 // Where the project lives on GitHub (shown in the help's credits).
 const REPO_URL = 'https://github.com/leoplusma/ops-deck'
 

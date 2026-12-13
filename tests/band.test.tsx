@@ -198,3 +198,33 @@ test('the API cost keeps rising when a resumed session counts again from less', 
   expect(await costText()).toBe('API≈$74.25')
   expect((saved.sessionCosts as Record<string, { shown: number }>).abc?.shown).toBe(74.25)
 })
+
+test('a scene fading out pauses every motion but the fade', async ($, on) => {
+  on('clock.now', () => ({ value: 1794700000000 }))
+  on('clock.every', () => ({ value: undefined }))
+  on('clock.after', () => ({ value: undefined }))
+  on('turn.start', (_$, e) => e)
+  on('turn.complete', () => ({ text: 'done' }))
+  on('ui.toast', () => ({ value: undefined }))
+  const PAUSE = '*:not(.all){animation-play-state:paused!important}'
+  const backdrop = (scene: string) =>
+    ({ plugin: 'ops-deck', component: 'Backdrop', surface: 'desktop', props: { scene } }) as const
+  const sourceOf = async (scene: string) => {
+    const ui = await $.ui.mount(backdrop(scene))
+    const source = String((await ui.find({ type: 'Svg' }))?.props.source)
+    await ui.unmount()
+    return source
+  }
+
+  // Working: the scene moves.
+  await $.turn.start({ turnId: 't1' })
+  expect(await sourceOf('horizon')).not.toContain(PAUSE)
+
+  // The turn is over: the frame that fades out (and stays loaded) holds still.
+  await $.turn.complete({ turnId: 't1', answer: 'done' })
+  for (const scene of ['circuit', 'horizon', 'data-room', 'signal', 'code-rain', 'gray-chip']) {
+    const source = await sourceOf(scene)
+    expect(source).toContain('animation:out')
+    expect(source).toContain(PAUSE)
+  }
+})

@@ -97,7 +97,11 @@ type Mode = 'idle' | 'busy' | 'steady' | 'alert' | 'rest'
 // Shared by every scene: how a scene fades in when work starts and out when it ends, and
 // the steady red glow at the edges during an alert. Change them here, for all scenes.
 const FADE_IN_CSS = '.all{animation:in 2s ease-out both}@keyframes in{from{opacity:0}}'
-const FADE_OUT_CSS = '.all{animation:out 2.5s ease-in forwards}@keyframes out{to{opacity:0}}'
+// Fading out, every motion but the fade itself pauses where it is: the idle frame stays
+// loaded (unseen) until the next job, and a motion that kept running there would be drawn
+// for nothing (heat on a PC without a graphics card, graphics memory on some drivers).
+const FADE_OUT_CSS =
+  '.all{animation:out 2.5s ease-in forwards}@keyframes out{to{opacity:0}}*:not(.all){animation-play-state:paused!important}'
 const ALERT_EDGE_CSS = '.flash{opacity:.4}'
 // A fresh start fades in, the end fades out; an alert and the return from one show at once.
 const fadeFor = (mode: Mode) => (mode === 'busy' ? FADE_IN_CSS : mode === 'idle' ? FADE_OUT_CSS : '')
@@ -3132,7 +3136,7 @@ const revealFile = async ($: Engine, path: string, how: 'select' | 'open' = 'sel
 }
 
 // The version shown in the dashboard; build.ps1 checks it matches .claude-plugin/plugin.json.
-const VERSION = '1.4.1'
+const VERSION = '1.4.2'
 // Where the project lives on GitHub (shown in the help's credits).
 const REPO_URL = 'https://github.com/leoplusma/ops-deck'
 
